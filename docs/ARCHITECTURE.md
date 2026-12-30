@@ -21,7 +21,7 @@ wear/src/main/java/dev/orcawatch/
 └── MainActivity.kt Navigation, lifecycle & assistant entry point
 
 wear/src/debug/java/dev/orcawatch/
-└── MoodActivity.kt Debug-only mascot preview & fake-host test harness (excluded from release)
+└── MoodActivity.kt Read-only debug-only visual mascot previewer (excluded from release)
 ```
 
 ---
@@ -137,6 +137,8 @@ All screens are hand-built Android Views with zero Compose dependencies, keeping
 | Mobile RPC allowlist coverage | **498 / 650 (76.62%)** |
 | Complete namespaces | **33 / 57** |
 | Intentionally excluded RPCs | **152** (destructive & desktop-admin operations) |
+
+See the full method-by-method manifest in [RPC_PARITY.md](RPC_PARITY.md).
 
 ---
 

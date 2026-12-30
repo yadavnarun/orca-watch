@@ -216,7 +216,7 @@ if [[ "$LINK" != "orca://pair?code="* || -z "${LINK#orca://pair?code=}" ]]; then
   die "Invalid pairing link. Expected a non-empty value starting with 'orca://pair?code='."
 fi
 
-printf '%s' "$LINK" | adb -s "$SERIAL" shell "run-as $APP_ID sh -c 'mkdir -p files && cat > files/pairing-link && chmod 600 files/pairing-link'"
+printf '%s' "$LINK" | adb -s "$SERIAL" shell "run-as $APP_ID sh -c 'umask 077 && mkdir -p files && cat > files/pairing-link.tmp && mv -f files/pairing-link.tmp files/pairing-link'"
 unset LINK
 
 echo "Pairing link saved to $APP_ID/files/pairing-link (mode 600) on $SERIAL."

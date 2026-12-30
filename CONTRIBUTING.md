@@ -6,7 +6,7 @@ Thanks for helping improve Orca Watch! This guide covers local setup, code conve
 
 ### Required
 
-- **JDK 17** (CI uses Temurin 17).
+- **JDK 17** (planned CI uses Temurin 17).
 - **Android SDK 36** (`compileSdk = 36`, `targetSdk = 36`, build-tools matching AGP `9.5.1`).
 - **Gradle Wrapper** included in the repo (`./gradlew`, Gradle `9.8.2`).
 - **Wear OS 4+ device or emulator** (API 33+; tested on Samsung Galaxy Watch 4, `450x450`, `320dpi`).

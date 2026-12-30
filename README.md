@@ -12,9 +12,9 @@
   <a href="docs/ARCHITECTURE.md#7-protocol-parity--safety-frontier"><img src="https://img.shields.io/badge/RPC%20parity-76.6%25%20(498%2F650)-4f7fd6" alt="RPC parity 76.6% (498/650)" /></a>
   <a href="https://github.com/yadavnarun/orca-watch/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/release-v1.0.0-4f7fd6" alt="Release v1.0.0" /></a>
   <img src="https://img.shields.io/badge/Wear%20OS-4%2B%20(API%2033%2B)-0f9d58" alt="Wear OS 4+ (API 33+)" />
-  <img src="https://img.shields.io/badge/Kotlin-Java%2017-7f52ff" alt="Kotlin" />
+  <img src="https://img.shields.io/badge/Kotlin-JVM%2017-7f52ff" alt="Kotlin (JVM 17)" />
   <img src="https://img.shields.io/badge/renderer-OpenGL%20ES%203.0-e0a03c" alt="OpenGL ES 3.0" />
-  <a href="https://github.com/yadavnarun/orca-watch/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/APK-3.0%20MB-3fa3bf" alt="3.0 MB APK" /></a>
+  <a href="https://github.com/yadavnarun/orca-watch/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/APK-3.02%20MiB-3fa3bf" alt="3.02 MiB APK" /></a>
   <a href="docs/ARCHITECTURE.md#8-testing-strategy"><img src="https://img.shields.io/badge/tests-840%20passing-2ea44f" alt="840 passing tests" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a>
 </p>
@@ -24,12 +24,13 @@
 </p>
 
 <p align="center">
-  <img src="docs/media/hero-banner.png" width="100%" alt="Orca Watch dark OLED showcase across four real Wear OS screens" />
+  <img src="docs/media/hero-banner.png" width="100%" alt="Orca Watch dark OLED showcase across four real Wear OS screens" /><br />
+  <sub>Real <code>450x450</code> Wear OS 4 captures against <code>tools/fake-orca-host.ts</code>. <code>Fix login: Run git push</code> is an approval prompt waiting on your tap — nothing runs without confirmation.</sub>
 </p>
 
 ## What is Orca?
 
-**Orca** is a desktop workspace for running AI coding agents and autonomous bots (unrelated to the GNOME Orca screen reader and OrcaSlicer). **Orca Watch** connects your Wear OS watch straight to your Orca desktop host so you can talk to bots, approve requests, and monitor host health from your wrist.
+**[Orca](https://github.com/stablyai/orca)** is a desktop workspace for running AI coding agents and autonomous bots (unrelated to the GNOME Orca screen reader and OrcaSlicer). **Orca Watch** connects your Wear OS watch straight to your Orca desktop host so you can talk to bots, approve requests, and monitor host health from your wrist.
 
 ---
 
@@ -50,7 +51,7 @@
 | **Agent approvals & live status** | Answer pending requests, review chat state and context usage, monitor MCP servers and dictation health, and trigger remote browser controls straight from the watch. |
 | **E2EE LAN + away relay** | Standalone **X25519 + AES-256-GCM (v2)** transport over direct home Wi-Fi (`Finder` verifies the pinned host key before sending secrets) or automatic Orca relay failover away from home. |
 | **Tile, complication & alerts** | Glanceable Wear OS **Tile** (`15m` freshness), watch-face **Complication** for waiting asks, periodic `CheckJob` sync, and optional `WorkService` foreground alerts for instant updates. |
-| **Tiny, fast footprint** | **3.0 MB** R8-minified and resource-shrunk release APK (`wear-release.apk`). Pure Android Views + OpenGL ES 3.0 — **zero Jetpack Compose**, fast cold starts on wrist hardware. |
+| **Tiny, fast footprint** | **3.02 MiB** (`3.17 MB`) R8-minified and resource-shrunk release APK (`wear-release.apk`). Pure Android Views + OpenGL ES 3.0 — **zero Jetpack Compose**, fast cold starts on wrist hardware. |
 
 ## Screenshots
 
@@ -80,7 +81,7 @@
 </table>
 
 <p align="center">
-  <sub>Real <code>450x450</code> Wear OS 4 emulator captures against <code>tools/fake-orca-host.ts</code>; also tested on real Samsung Galaxy Watch 4 hardware (<code>450x450</code>, <code>320dpi</code>, round OLED, API 33+).</sub>
+  <sub>Real <code>450x450</code> Wear OS 4 emulator captures against <code>tools/fake-orca-host.ts</code> (where <code>sleepy-mac</code> is a simulated second offline paired computer alongside the active host); also tested on real Samsung Galaxy Watch 4 hardware (<code>450x450</code>, <code>320dpi</code>, round OLED, API 33+).</sub>
 </p>
 
 ## How it works
@@ -102,7 +103,7 @@ flowchart LR
     D --> A
 ```
 
-Every frame — direct over home Wi-Fi or routed through Orca's relay — is encrypted end-to-end inside an **E2EE v2** session pinned to your desktop host's X25519 public key at pairing time. Your pairing secret never leaves app-private storage (`allowBackup="false"` and backup/device-transfer exclusions enabled).
+Every frame — direct over home Wi-Fi or routed through Orca's relay — is encrypted end-to-end inside an **E2EE v2** session pinned to your desktop host's X25519 public key at pairing time. Your pairing secret stays off backups and device transfers (`allowBackup="false"` and `data_extraction_rules.xml`), and is only sent inside the encrypted E2EE v2 session.
 
 ## Quick Start
 
@@ -123,13 +124,14 @@ adb connect <watch-ip>:<debug-port>
 
 ### Option A — Prebuilt `v1.0.0` APKs (no JDK/SDK needed)
 
-Download **all three** files from the [v1.0.0 release](https://github.com/yadavnarun/orca-watch/releases/tag/v1.0.0):
+Download **all four** files from the [v1.0.0 release](https://github.com/yadavnarun/orca-watch/releases/tag/v1.0.0):
 
 - `orca-watch-v1.0.0-debug.apk` (used once for pairing via `run-as`)
-- `orca-watch-v1.0.0.apk` (3.0 MB R8 release)
+- `orca-watch-v1.0.0.apk` (3.02 MiB / 3.17 MB R8 release)
+- `pair-watch.sh` (pairing helper script)
 - `SHA256SUMS.txt`
 
-Both APKs share the same signing key, so upgrading preserves your pairing data.
+Both APKs share the same signing certificate SHA-256 (`0a8efdb4f132ed114c1625624505a733674531b438de662de0e482a3d0fa43d6`), so upgrading preserves your pairing data. Note that `v1.0.0` prebuilt APKs are signed with a shared debug keystore — if you prefer your own signing key, use Option B below.
 
 ```bash
 # Verify checksums — Linux:
@@ -138,7 +140,8 @@ sha256sum -c SHA256SUMS.txt
 shasum -a 256 -c SHA256SUMS.txt
 
 # 1. Pair once using the debug APK
-./tools/pair-watch.sh --apk orca-watch-v1.0.0-debug.apk
+chmod +x pair-watch.sh
+./pair-watch.sh --apk orca-watch-v1.0.0-debug.apk
 
 # 2. Open Orca Watch on your watch and confirm it connects, then upgrade in place
 adb install -r orca-watch-v1.0.0.apk
@@ -192,6 +195,8 @@ Orca Watch covers the watch-safe subset of Orca's mobile RPC surface — intenti
 | **Mobile RPC allowlist parity** | **498 / 650 (76.62%)** | Covers bot chats, requests, status, health, browser, Linear, worktrees & more |
 | **Complete namespaces** | **33 / 57** | Full coverage across core watch-friendly namespaces |
 | **Intentionally excluded RPCs** | **152** | Destructive & desktop-admin operations (no arbitrary shell or filesystem nuke on your wrist) |
+
+See the full, auto-generated method-by-method breakdown in [docs/RPC_PARITY.md](docs/RPC_PARITY.md).
 
 ## Engineering Highlights
 
