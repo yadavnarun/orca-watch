@@ -51,7 +51,7 @@ class Round73ModelsTest {
                         .put("unread", true)
                         .put("sortAt", 1_700_000_099_000L),
                 ),
-            workspace = "dartfish",
+            workspace = "demo-app",
             host = host,
         )!!
 
@@ -69,7 +69,7 @@ class Round73ModelsTest {
                 .put("agentType", "codex")
                 .put("state", "working")
                 .put("updatedAt", 1_700_000_123_000L),
-            workspace = "dartfish",
+            workspace = "demo-app",
             host = host,
         )!!
         assertNull(noActivity.paneKey)
@@ -84,7 +84,7 @@ class Round73ModelsTest {
                 .put("updatedAt", 1_700_000_200_000L)
                 .put("paneKey", "   ")
                 .put("activity", JSONObject.NULL),
-            workspace = "dartfish",
+            workspace = "demo-app",
             host = host,
         )!!
         assertNull(nullActivity.paneKey)
@@ -103,7 +103,7 @@ class Round73ModelsTest {
                         .put("unread", false)
                         .put("sortAt", 0L),
                 ),
-            workspace = "dartfish",
+            workspace = "demo-app",
             host = host,
         )!!
         assertFalse(zeroSortAt.unread)
@@ -121,7 +121,7 @@ class Round73ModelsTest {
                         .put("unread", true)
                         .put("sortAt", -10L),
                 ),
-            workspace = "dartfish",
+            workspace = "demo-app",
             host = host,
         )!!
         assertTrue(negativeSortAt.unread)

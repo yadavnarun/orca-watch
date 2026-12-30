@@ -14,7 +14,8 @@ Initial public release of **Orca Watch** (`versionCode = 100`, `versionName = "1
 - **Glanceable surfaces (`Glance.kt`, `Background.kt`):** Wear OS Tile (`15m` freshness, `10m` quiet refresh with backward-clock safety), watch-face complication (`SHORT_TEXT` / `LONG_TEXT`), periodic `CheckJob` background sync, and optional `WorkService` foreground alerts with `MAX_NOT_SENT = 10` notification reconciliation (`EXTRA_SAID` / `EXTRA_NOT_SENT`).
 - **Wireless pairing script (`tools/pair-watch.sh`):** Interactive hidden-input wireless ADB pairing & APK install with stdin support, no hardcoded IPs, and `chmod 600` app-private link storage via `run-as`.
 - **Protocol coverage:** **498 / 650 (76.62%)** of Orca's mobile RPC allowlist across **33 / 57** complete namespaces, while keeping **152** destructive/desktop-admin RPCs intentionally excluded.
-- **CI & release workflows:** GitHub Actions CI (`.github/workflows/ci.yml`) running unit tests, lint, and R8 release build, plus tag-triggered GitHub Release packaging with `SHA256SUMS.txt` (`.github/workflows/release.yml`).
+- **Release artifacts (`v1.0.0`):** Ships **both** `orca-watch-v1.0.0-debug.apk` (for one-time `run-as` pairing) and `orca-watch-v1.0.0.apk` (3.0 MB R8 release), signed with the same key so upgrading preserves pairing data, alongside `SHA256SUMS.txt`.
+- **CI & release workflow definitions:** `.github/workflows/ci.yml` (unit tests, lint, and R8 release build) and `.github/workflows/release.yml` (tag-triggered GitHub Release packaging with `SHA256SUMS.txt`) are prepared locally and pending push with GitHub `workflow` scope.
 
 ### Security & Protocol
 
@@ -39,7 +40,7 @@ Initial public release of **Orca Watch** (`versionCode = 100`, `versionName = "1
 
 ### Testing
 
-- **840 passing tests** total: **764** pure-JVM unit tests run in GitHub Actions CI plus **76** live E2EE/schema interop tests against `tools/fake-orca-host.ts` (Orca's real encryption, Zod schemas, and fingerprint checks).
+- **840 passing tests** total: **764** pure-JVM unit tests (`./gradlew :wear:testDebugUnitTest`) plus **76** live E2EE/schema interop tests against `tools/fake-orca-host.ts` (Orca's real encryption, Zod schemas, and fingerprint checks).
 - **0** Kotlin compiler warnings and **0** lint errors / code warnings.
 
 [1.0.0]: https://github.com/yadavnarun/orca-watch/releases/tag/v1.0.0

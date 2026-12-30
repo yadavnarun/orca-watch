@@ -194,12 +194,12 @@ class BotsUnitTest {
                 .put("title", "Polish checkout flow")
                 .put("state", JSONObject().put("name", "In Progress").put("type", "started"))
                 .put("priority", 2)
-                .put("assignee", JSONObject().put("displayName", "Narun"))
+                .put("assignee", JSONObject().put("displayName", "Alex"))
                 .put("labels", JSONArray().put("checkout")),
         )!!
         assertEquals("ENG-142", issue.identifier)
         assertEquals("High", issue.priorityLabel)
-        assertEquals("Narun", issue.assignee)
+        assertEquals("Alex", issue.assignee)
         assertFalse(issue.isClosed)
         assertEquals(listOf("checkout"), issue.labels)
 
@@ -446,7 +446,7 @@ class BotsUnitTest {
                 .put("status", JSONObject().put("name", "In Progress").put("categoryKey", "indeterminate"))
                 .put("priority", JSONObject().put("name", "High"))
                 .put("issueType", JSONObject().put("name", "Bug"))
-                .put("assignee", JSONObject().put("displayName", "Arun"))
+                .put("assignee", JSONObject().put("displayName", "Sam"))
                 .put("sprint", "Sprint 42")
                 .put("labels", JSONArray().put("perf"))
                 .put("siteId", "site-1"),
@@ -579,7 +579,7 @@ class BotsUnitTest {
             JSONObject()
                 .put("id", "abcdef1234567890")
                 .put("subject", "Fix watch pairing")
-                .put("author", "Narun")
+                .put("author", "Alex")
                 .put("timestamp", 1000L)
                 .put("statistics", JSONObject().put("insertions", 12).put("deletions", 3)),
         )!!

@@ -39,10 +39,21 @@ ORCA_SRC=<path-to-orca-checkout> bun tools/fake-orca-host.ts
 ORCA_FAKE_HOST_LINK="<printed-link>" ./gradlew :wear:testDebugUnitTest --tests "dev.orcawatch.orca.OrcaInteropTest"
 ```
 
+### Repository Tools & Debug Helpers
+
+- **`wear/src/debug/java/dev/orcawatch/MoodActivity.kt`:** Read-only debug-only visual mascot previewer for inspecting moods, outfits, and fur palettes on a watch or emulator (no notification or bot-sending hooks). Automatically excluded from release builds.
+- **`tools/fur-texture.py`:** Regenerates `wear/src/main/res/drawable-nodpi/strands.png` (`python3 tools/fur-texture.py`).
+- **`tools/fake-orca-host.ts`:** Stand-in Orca server backed by real Orca E2EE v2 and Zod schemas. Key environment variables:
+  - `ORCA_SRC` (required) — path to a local Orca source checkout.
+  - `BIND` (default `127.0.0.1`) — interface address to listen on.
+  - `SAY` (default `$BIND`) — advertised host address in the printed pairing link.
+  - `WAS` (default `$SAY`) — override host address placed into the `ws://` offer endpoint (useful for emulator loopback / port-forwarding setups).
+- **CI & release workflows:** `.github/workflows/ci.yml` and `.github/workflows/release.yml` are prepared for CI builds and tag-triggered releases (pending push with GitHub `workflow` scope).
+
 ## Code Conventions
 
 - **Pure Android Views + OpenGL ES 3.0:** Keep UI in Views (`Screen.kt`, `PageView.kt`) and 3D rendering in `critter/`. Do not introduce Jetpack Compose or heavy UI frameworks — staying around **3.0 MB** keeps installs and cold starts fast on watches.
-- **Zero warnings policy:** New changes must compile with **0 Kotlin warnings** and pass `:wear:lintDebug` with **0 lint errors and 0 code warnings**.
+- **Zero warnings policy:** New changes must compile with **0 Kotlin warnings** and pass `:wear:lintDebug` with **0 errors / 0 code warnings** (the baseline report carries 4 dependency-update notices only).
 - **Explicit UTF-8 & exact numbers:** Always pass `Charsets.UTF_8` when converting protocol payloads between `String` and `ByteArray`. Use exact `BigInteger` / `BigDecimal` safe-integer checks when parsing JSON numbers and timestamps.
 - **Counter-safe E2EE sends:** Never bypass `OrcaClient`'s pre-seal size or queue-backpressure checks before calling `E2eeSession.sealText()`.
 - **Accessibility & round displays:** Maintain at least `48dp` touch targets (via touch delegates where visual controls are compact), TalkBack content descriptions, and WCAG AA contrast across all 7 palettes on dark OLED surfaces.
@@ -62,7 +73,7 @@ Before adding support for a new RPC method:
 ## Pull Request Checklist
 
 - [ ] Changes stay focused and scoped to the task.
-- [ ] `./gradlew :wear:testDebugUnitTest :wear:lintDebug :wear:assembleRelease` passes with **0 warnings / 0 errors**.
+- [ ] `./gradlew :wear:testDebugUnitTest :wear:lintDebug :wear:assembleRelease` passes with **0 Kotlin warnings** and **0 lint errors / 0 code warnings** (4 dependency-update notices only).
 - [ ] New protocol or state-machine behavior has pure-JVM unit tests (and `OrcaInteropTest` coverage if it touches RPC schemas or E2EE).
 - [ ] No pairing codes, tokens, hardcoded IPs, or personal filesystem paths appear in code, tests, scripts, or docs.
 - [ ] UI changes remain legible and touch-friendly on a `450x450` round OLED display across all 7 accent palettes.

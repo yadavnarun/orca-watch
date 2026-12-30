@@ -1,12 +1,9 @@
 package dev.orcawatch
 
 import android.app.Activity
-import android.app.NotificationManager
-import android.app.RemoteInput
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
-import android.util.Log
 import android.view.WindowManager
 import dev.orcawatch.critter.Critter
 import dev.orcawatch.critter.Look
@@ -53,25 +50,6 @@ class MoodActivity : Activity() {
         }
         stage.show(spots, 1f)
         speak(spots)
-        intent.getStringExtra("press")?.let { press(it, intent.getStringExtra("words")) }
-        intent.getStringExtra("ask")?.let { ask(it, intent.getStringExtra("bot").orEmpty()) }
-    }
-
-    /** Presses the button [label] on one of the app's own alerts, saying [words] if it takes any. */
-    private fun press(label: String, words: String?) {
-        val action = getSystemService(NotificationManager::class.java).activeNotifications.firstNotNullOfOrNull { shown -> shown.notification.actions?.find { "${it.title}" == label } }
-            ?: return Unit.also { Log.i("OrcaWatch", "no alert has $label") }
-        val fill = Intent()
-        if (words != null) RemoteInput.addResultsToIntent(action.remoteInputs, fill, Bundle().apply { putCharSequence(action.remoteInputs[0].resultKey, words) })
-        action.actionIntent.send(this, 0, fill)
-    }
-
-    /** Sends [text] without speaking it. Only for tools/fake-orca-host.ts, never a real bot. */
-    private fun ask(text: String, botName: String) {
-        val hub = (application as OrcaApp).hub
-        hub.link.open()
-        val bot = hub.link.bots.find { it.bot.name == botName }?.bot
-        if (bot == null || hub.link.directory == null) stage.postDelayed({ ask(text, botName) }, 300) else hub.openChat(bot, "Home chat", null)?.send(text)
     }
 
     private fun speak(spots: List<Spot>) {

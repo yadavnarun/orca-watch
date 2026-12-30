@@ -198,7 +198,7 @@ const fakeJiraIssues = [
     issueType: { id: 'it-bug', name: 'Bug' },
     status: { id: 'st-prog', name: 'In Progress', categoryKey: 'indeterminate', categoryName: 'In Progress' },
     labels: ['checkout', 'perf'],
-    assignee: { accountId: 'u-me', displayName: 'Arun' },
+    assignee: { accountId: 'u-me', displayName: 'Sam' },
     priority: { id: 'pr-high', name: 'High' },
     sprint: 'Sprint 42',
     updatedAt: new Date(Date.now() - 600_000).toISOString(),
@@ -941,7 +941,7 @@ const fakeIssueTypes = [
   { id: 'IT_feat', name: 'Feature', color: 'BLUE', description: 'New functionality' }
 ]
 const fakeAssignableUsers = [
-  { login: 'narun', name: 'Narun', avatarUrl: '' },
+  { login: 'alex', name: 'Alex', avatarUrl: '' },
   { login: 'alice', name: 'Alice Chen', avatarUrl: '' },
   { login: 'bob', name: 'Bob Singh', avatarUrl: '' }
 ]
@@ -960,7 +960,7 @@ const initialIssueComments = () => [
 ]
 let issueComments = initialIssueComments()
 const initialRepoIssues = () => [
-  { id: 'issue:18', type: 'issue', number: 18, title: 'Tax rounding off by 1 cent on discounts', state: 'open', url: 'https://github.com/dev/shop/issues/18', labels: ['bug', 'checkout'], author: 'narun', assignees: [{ login: 'narun', name: 'Narun', avatarUrl: '' }], updatedAt: new Date(Date.now() - 300_000).toISOString() },
+  { id: 'issue:18', type: 'issue', number: 18, title: 'Tax rounding off by 1 cent on discounts', state: 'open', url: 'https://github.com/dev/shop/issues/18', labels: ['bug', 'checkout'], author: 'alex', assignees: [{ login: 'alex', name: 'Alex', avatarUrl: '' }], updatedAt: new Date(Date.now() - 300_000).toISOString() },
   { id: 'issue:21', type: 'issue', number: 21, title: 'Add Apple Pay button on mobile checkout', state: 'open', url: 'https://github.com/dev/shop/issues/21', labels: ['enhancement'], author: 'alice', updatedAt: new Date(Date.now() - 600_000).toISOString() }
 ]
 let repoIssues = initialRepoIssues()
@@ -973,7 +973,7 @@ const fakeRepoPrs = () => [
     state: prState,
     url: 'https://github.com/dev/shop/pull/42',
     labels: ['checkout'],
-    author: 'narun',
+    author: 'alex',
     branchName: 'main',
     baseRefName: 'main',
     headSha: 'a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2',
@@ -1243,7 +1243,7 @@ const linearTeamMembers = [
 let linearIssueState = linearTeamStates[1]
 let linearIssueLabels: string[] = ['checkout', 'q4']
 let linearIssueLabelIds: string[] = ['l-1', 'l-2']
-let linearIssueAssignee: { id: string; displayName: string } | null = { id: 'u-1', displayName: 'Narun' }
+let linearIssueAssignee: { id: string; displayName: string } | null = { id: 'u-1', displayName: 'Alex' }
 let linearIssuePriority = 2
 let linearIssueEstimate: number | null = null
 let linearIssueTitle = 'Polish checkout flow for Q4 launch'
@@ -1279,7 +1279,7 @@ const linearProject1Summary = () => ({
   health: 'onTrack',
   priority: 2,
   priorityLabel: 'High',
-  lead: { id: 'u-1', displayName: 'Narun' },
+  lead: { id: 'u-1', displayName: 'Alex' },
   teams: [{ id: 't-eng', name: 'Engineering', key: 'ENG' }],
   progress: 0.65,
   issueCount: 12,
@@ -1299,14 +1299,14 @@ const linearProject1Detail = () => ({
     health: 'onTrack',
     createdAt: new Date(STARTED - 3_600_000).toISOString(),
     updatedAt: new Date(STARTED - 3_600_000).toISOString(),
-    user: { id: 'u-1', displayName: 'Narun' }
+    user: { id: 'u-1', displayName: 'Alex' }
   }
 })
 const resetLinear = () => {
   linearIssueState = linearTeamStates[1]
   linearIssueLabels = ['checkout', 'q4']
   linearIssueLabelIds = ['l-1', 'l-2']
-  linearIssueAssignee = { id: 'u-1', displayName: 'Narun' }
+  linearIssueAssignee = { id: 'u-1', displayName: 'Alex' }
   linearIssuePriority = 2
   linearIssueEstimate = null
   linearIssueTitle = 'Polish checkout flow for Q4 launch'
@@ -4156,7 +4156,7 @@ const host = {
                   worktreeId: 'w2',
                   worktreeName: 'watch-client',
                   repoId: 'r-watch',
-                  repoName: 'dartfish',
+                  repoName: 'demo-app',
                   cpu: includeAgents ? 5.1 : 1.9,
                   memory: 195 * 1024 * 1024,
                   sessions: [{ sessionId: 'term_2', paneKey: 'term_2', pid: 41202, cpu: 1.9, memory: 75 * 1024 * 1024 }],
@@ -5659,8 +5659,8 @@ const host = {
               hasMore: false,
               limit: 12,
               items: [
-                { id: 'a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2', displayId: 'a1b2c3d', parentIds: ['9f8e7d6c5b4a9f8e7d6c5b4a9f8e7d6c5b4a9f8e'], subject: 'Add tax calculation to checkout', message: 'Add tax calculation to checkout\n\nRounds subtotal to 2 decimals before applying regional tax.', author: 'Narun', timestamp: STARTED - 300_000, statistics: { files: 2, insertions: 60, deletions: 4 } },
-                { id: '9f8e7d6c5b4a9f8e7d6c5b4a9f8e7d6c5b4a9f8e', displayId: '9f8e7d6', parentIds: [], subject: 'Initial checkout layout', message: 'Initial checkout layout', author: 'Narun', timestamp: STARTED - DAY }
+                { id: 'a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2', displayId: 'a1b2c3d', parentIds: ['9f8e7d6c5b4a9f8e7d6c5b4a9f8e7d6c5b4a9f8e'], subject: 'Add tax calculation to checkout', message: 'Add tax calculation to checkout\n\nRounds subtotal to 2 decimals before applying regional tax.', author: 'Alex', timestamp: STARTED - 300_000, statistics: { files: 2, insertions: 60, deletions: 4 } },
+                { id: '9f8e7d6c5b4a9f8e7d6c5b4a9f8e7d6c5b4a9f8e', displayId: '9f8e7d6', parentIds: [], subject: 'Initial checkout layout', message: 'Initial checkout layout', author: 'Alex', timestamp: STARTED - DAY }
               ]
             })
           }
@@ -6454,7 +6454,7 @@ const host = {
             const { repo, title } = CreateIssue.parse(msg.params)
             if (repo !== 'r-shop') return reply({ ok: false, error: 'repo_not_found' })
             const number = 22 + repoIssues.length - 2
-            repoIssues = [{ id: `issue:${number}`, type: 'issue', number, title, state: 'open', url: `https://github.com/dev/shop/issues/${number}`, labels: [], author: 'narun', assignees: [], updatedAt: new Date().toISOString() }, ...repoIssues]
+            repoIssues = [{ id: `issue:${number}`, type: 'issue', number, title, state: 'open', url: `https://github.com/dev/shop/issues/${number}`, labels: [], author: 'alex', assignees: [], updatedAt: new Date().toISOString() }, ...repoIssues]
             log(`issue created #${number}: ${title}`)
             return reply({ ok: true, number, url: `https://github.com/dev/shop/issues/${number}` })
           }
@@ -6543,7 +6543,7 @@ const host = {
               }
             ]
             const filter = parsed?.filter ?? 'assigned'
-            const items = filter === 'assigned' ? all.filter((i) => i.assignee?.displayName === 'Narun') : all
+            const items = filter === 'assigned' ? all.filter((i) => i.assignee?.displayName === 'Alex') : all
             log(`linear listIssues ${filter} (${items.length})`)
             return reply({ items, hasMore: false })
           }
@@ -6602,7 +6602,7 @@ const host = {
               team: { id: team.id, name: team.name, key: team.key },
               labels: [],
               labelIds: [],
-              assignee: { id: 'u-1', displayName: 'Narun' },
+              assignee: { id: 'u-1', displayName: 'Alex' },
               priority: 0,
               updatedAt: new Date().toISOString()
             }
@@ -6645,7 +6645,7 @@ const host = {
             const { issueId, body } = LinearIssueComment.parse(msg.params)
             if (issueId !== 'lin-142' && issueId !== 'ENG-142') return reply({ ok: false, error: 'Issue not found' })
             const id = `lc-${linearComments.length + 1}`
-            linearComments = [...linearComments, { id, body, createdAt: new Date().toISOString(), user: { displayName: 'Narun' } }]
+            linearComments = [...linearComments, { id, body, createdAt: new Date().toISOString(), user: { displayName: 'Alex' } }]
             log(`linear comment ${issueId}: ${body}`)
             return reply({ ok: true, id })
           }
@@ -6690,7 +6690,7 @@ const host = {
               } else {
                 const knownMember = linearTeamMembers.find((m) => m.id === updates.assigneeId)
                 const legacyMembers: Record<string, { id: string; displayName: string }> = {
-                  'u-1': { id: 'u-1', displayName: 'Narun' },
+                  'u-1': { id: 'u-1', displayName: 'Alex' },
                   'u-2': { id: 'u-2', displayName: 'Alice' }
                 }
                 linearIssueAssignee = knownMember
@@ -8803,7 +8803,7 @@ const host = {
                 icon: 'bug',
                 shared: true,
                 team: { id: 't-eng', name: 'Engineering', key: 'ENG' },
-                owner: { id: 'u-1', displayName: 'Narun' },
+                owner: { id: 'u-1', displayName: 'Alex' },
                 createdAt: new Date(STARTED - 604_800_000).toISOString(),
                 updatedAt: new Date(STARTED - 3_600_000).toISOString()
               },
@@ -8818,7 +8818,7 @@ const host = {
                 url: 'https://linear.app/acme/view/q4-roadmap',
                 color: '#5e6ad2',
                 shared: true,
-                owner: { id: 'u-1', displayName: 'Narun' },
+                owner: { id: 'u-1', displayName: 'Alex' },
                 createdAt: new Date(STARTED - 604_800_000).toISOString(),
                 updatedAt: new Date(STARTED - 3_600_000).toISOString()
               }
@@ -8848,7 +8848,7 @@ const host = {
                 icon: 'bug',
                 shared: true,
                 team: { id: 't-eng', name: 'Engineering', key: 'ENG' },
-                owner: { id: 'u-1', displayName: 'Narun' },
+                owner: { id: 'u-1', displayName: 'Alex' },
                 createdAt: new Date(STARTED - 604_800_000).toISOString(),
                 updatedAt: new Date(STARTED - 3_600_000).toISOString()
               },
@@ -8863,7 +8863,7 @@ const host = {
                 url: 'https://linear.app/acme/view/q4-roadmap',
                 color: '#5e6ad2',
                 shared: true,
-                owner: { id: 'u-1', displayName: 'Narun' },
+                owner: { id: 'u-1', displayName: 'Alex' },
                 createdAt: new Date(STARTED - 604_800_000).toISOString(),
                 updatedAt: new Date(STARTED - 3_600_000).toISOString()
               }
@@ -9439,7 +9439,7 @@ const host = {
                 team: { id: 't-ops', name: 'Operations', key: 'OPS' },
                 labels: [{ id: 'lbl-tax', name: 'tax', color: '#38bdf8' }],
                 labelIds: ['l-sec'],
-                assignee: { id: 'u-1', displayName: 'Narun' },
+                assignee: { id: 'u-1', displayName: 'Alex' },
                 priority: 1,
                 createdAt: new Date(STARTED - 3_600_000).toISOString(),
                 updatedAt: new Date(STARTED - 120_000).toISOString(),
@@ -9515,7 +9515,7 @@ const host = {
               status: { id: 'ps-planned', name: 'Planned', type: 'planned', color: '#bec2c8' },
               priority,
               priorityLabel,
-              lead: parsed.leadId ? { id: parsed.leadId, displayName: 'Narun' } : null,
+              lead: parsed.leadId ? { id: parsed.leadId, displayName: 'Alex' } : null,
               teams,
               progress: 0,
               issueCount: 0,
@@ -9694,7 +9694,7 @@ const host = {
                       stateReason: null,
                       isDraft: null,
                       repository: `${parsed.owner}/shop`,
-                      assignees: [{ login: 'narun', name: 'Narun', avatarUrl: null }],
+                      assignees: [{ login: 'alex', name: 'Alex', avatarUrl: null }],
                       labels: [{ name: 'bug', color: 'd73a4a' }],
                       parentIssue: null,
                       issueType: null
@@ -10985,11 +10985,11 @@ const host = {
               ok: true,
               value: ConnectorGitHubState.parse({
                 installUrl: 'https://github.com/apps/orca/installations/new',
-                account: { userId: '1', login: 'narun' },
+                account: { userId: '1', login: 'alex' },
                 accounts: [
                   {
                     userId: '1',
-                    login: 'narun',
+                    login: 'alex',
                     installations: ['100'],
                     defaultBotId: fakeGitHubDefaultBotId
                   }

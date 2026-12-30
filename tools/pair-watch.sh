@@ -4,8 +4,8 @@ set -euo pipefail
 APP_ID="dev.orcawatch"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-DEFAULT_RELEASE_APK="$REPO_ROOT/wear/build/outputs/apk/release/wear-release.apk"
 DEFAULT_DEBUG_APK="$REPO_ROOT/wear/build/outputs/apk/debug/wear-debug.apk"
+DEFAULT_RELEASE_APK="$REPO_ROOT/wear/build/outputs/apk/release/wear-release.apk"
 
 APK_PATH=""
 SERIAL=""
@@ -26,7 +26,7 @@ into app-private storage (`files/pairing-link`) over ADB without exposing the
 link in shell history or process arguments.
 
 Options:
-  --apk <path>        APK to install instead of the default release/debug output
+  --apk <path>        APK to install instead of the default debug APK
   --serial <serial>   ADB device serial (required when multiple devices are connected)
   --skip-install      Do not install an APK; only push the pairing link
   -h, --help          Show this help message and exit
@@ -36,7 +36,7 @@ Notes:
       printf '%s' "$PAIRING_LINK" | tools/pair-watch.sh --skip-install
   - Writing `files/pairing-link` uses `run-as`, which only works on a debuggable
     build. For first-time pairing, install a debug build first, pair, then
-    upgrade in place to the release APK (both share the same default signing key).
+    upgrade in place to the release APK (matching signatures required).
 EOF
 }
 
@@ -148,24 +148,34 @@ if [[ "$SKIP_INSTALL" -eq 0 ]]; then
   if [[ -n "$APK_PATH" ]]; then
     [[ -f "$APK_PATH" ]] || die "APK not found: $APK_PATH"
     install_apk="$APK_PATH"
-  elif [[ -f "$DEFAULT_RELEASE_APK" ]]; then
-    install_apk="$DEFAULT_RELEASE_APK"
   elif [[ -f "$DEFAULT_DEBUG_APK" ]]; then
-    if [[ -t 0 ]]; then
-      read -r -p "Release APK not found. Install debug build ($DEFAULT_DEBUG_APK)? [Y/n] " reply
-      case "${reply:-Y}" in
-        [Yy]|[Yy][Ee][Ss]) install_apk="$DEFAULT_DEBUG_APK" ;;
-        *) die "Aborted. Build the release APK with './gradlew :wear:assembleRelease' or pass --apk / --skip-install." ;;
-      esac
-    else
-      die "Release APK not found. Pass --apk \"$DEFAULT_DEBUG_APK\" to install the debug build, or run './gradlew :wear:assembleRelease'."
-    fi
+    install_apk="$DEFAULT_DEBUG_APK"
+  elif [[ -f "$DEFAULT_RELEASE_APK" ]]; then
+    cat >&2 <<EOF
+Error: Debug APK not found ($DEFAULT_DEBUG_APK); only a release APK exists ($DEFAULT_RELEASE_APK).
+First-time pairing requires a debuggable APK because 'run-as' cannot access a release build.
+
+Install the debuggable APK to pair first:
+  - From a release:
+      ./tools/pair-watch.sh --apk orca-watch-v1.0.0-debug.apk
+  - Or build it locally:
+      ./gradlew :wear:assembleDebug
+      ./tools/pair-watch.sh
+
+Once paired, upgrade in place (keeping matching signatures):
+  adb -s "$SERIAL" install -r "$DEFAULT_RELEASE_APK"
+EOF
+    exit 1
   else
     cat >&2 <<'EOF'
 Error: No APK found to install.
-Build one first:
-  ./gradlew :wear:assembleDebug      # required for first-time pairing via run-as
-  ./gradlew :wear:assembleRelease    # upgrade in place after pairing
+First-time pairing requires a debuggable APK because 'run-as' cannot access a release build:
+  - From a release:
+      ./tools/pair-watch.sh --apk orca-watch-v1.0.0-debug.apk
+  - Or build it locally:
+      ./gradlew :wear:assembleDebug
+      ./tools/pair-watch.sh
+Once paired, upgrade in place with `adb install -r <release-apk>` (keeping matching signatures).
 Or pass --apk <path> or --skip-install.
 EOF
     exit 1
@@ -182,13 +192,12 @@ This usually means either the app is not installed yet or the installed build
 is non-debuggable (release, or debug built with -Pfast).
 
 First-time pairing requires a debuggable build:
-  1. ./gradlew :wear:assembleDebug
-  2. tools/pair-watch.sh --serial "$SERIAL" --apk wear/build/outputs/apk/debug/wear-debug.apk
-  3. Launch Orca Watch once on the watch to verify it connects.
-  4. Optionally upgrade in place to the release build (same default signing key,
+  1. ./tools/pair-watch.sh --serial "$SERIAL" --apk orca-watch-v1.0.0-debug.apk
+     (or build locally: ./gradlew :wear:assembleDebug && ./tools/pair-watch.sh --serial "$SERIAL")
+  2. Launch Orca Watch once on the watch to verify it connects.
+  3. Optionally upgrade in place to the release build (keeping matching signatures
      so pairing data is preserved):
-       ./gradlew :wear:assembleRelease
-       adb -s "$SERIAL" install -r wear/build/outputs/apk/release/wear-release.apk
+       adb -s "$SERIAL" install -r <release-apk>
 EOF
   exit 1
 fi

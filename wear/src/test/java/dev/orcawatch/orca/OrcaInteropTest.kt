@@ -738,7 +738,7 @@ class OrcaInteropTest {
 
             onMain { directory.loadAssignableUsers(project, onError = { events.add("error: $it") }) { events.add(it) } }
             val users = (next() as List<*>).filterIsInstance<GitHubUser>()
-            assertEquals(listOf("narun", "alice", "bob"), users.map { it.login })
+            assertEquals(listOf("alex", "alice", "bob"), users.map { it.login })
             onMain { directory.setPrReviewer(project, pr, "bob", requested = true, onError = { events.add("error: $it") }) { events.add("reqBob") } }
             assertEquals("reqBob", next())
             onMain { directory.setPrReviewer(project, pr, "alice", requested = false, onError = { events.add("error: $it") }) { events.add("rmAlice") } }
@@ -842,7 +842,7 @@ class OrcaInteropTest {
             val issue = next() as GitHubIssue
             assertEquals("Tax rounding off by 1 cent on discounts", issue.title)
             assertEquals(listOf("bug", "checkout"), issue.labels)
-            assertEquals(listOf("narun"), issue.assignees)
+            assertEquals(listOf("alex"), issue.assignees)
             assertEquals(listOf("alice", "alice"), issue.comments.map { it.author })
             assertTrue(issue.description!!.contains("15% promo code"))
 
@@ -893,7 +893,7 @@ class OrcaInteropTest {
             val updatedIssue = next() as GitHubIssue
             assertEquals("Tax rounding off on discounted carts", updatedIssue.title)
             assertEquals(listOf("checkout", "high-priority"), updatedIssue.labels)
-            assertEquals(listOf("narun", "alice"), updatedIssue.assignees)
+            assertEquals(listOf("alex", "alice"), updatedIssue.assignees)
 
             onMain { directory.setIssueState(project, 18, "closed", onError = { events.add("error: $it") }) { events.add("issueClosed") } }
             assertEquals("issueClosed", next())
@@ -6736,7 +6736,7 @@ class OrcaInteropTest {
                     )
                 }
                 assertTrue(ghState.ok)
-                assertEquals("narun", ghState.account)
+                assertEquals("alex", ghState.account)
                 assertEquals("signed-in", ghState.ghStatus)
                 assertEquals("busy-bot", ghState.defaultBotId)
                 assertTrue(
@@ -12149,7 +12149,7 @@ class OrcaInteropTest {
             val initReply = checkNotNull(replies.remove(initReq.getString("id")))
             val baseRow = JSONObject()
                 .put("worktreeId", "repo-base::wt-base")
-                .put("repo", "dartfish")
+                .put("repo", "demo-app")
                 .put("displayName", "Base")
             mock.invokeResult(
                 initReply,
@@ -12163,7 +12163,7 @@ class OrcaInteropTest {
 
             val validRow = JSONObject()
                 .put("worktreeId", "repo-valid::wt-valid")
-                .put("repo", "dartfish")
+                .put("repo", "demo-app")
                 .put("displayName", "Valid")
             val badEntries = listOf<Any>(5, -1, 0.5, "0", JSONObject.NULL)
             badEntries.forEachIndexed { idx, badEntry ->
@@ -12199,7 +12199,7 @@ class OrcaInteropTest {
                 val expectedFullSnap = "snap-full-$idx"
                 val fullRow = JSONObject()
                     .put("worktreeId", expectedFullId)
-                    .put("repo", "dartfish")
+                    .put("repo", "demo-app")
                     .put("displayName", "Full $idx")
                 val fullReply = checkNotNull(replies.remove(fullReq.getString("id")))
                 mock.invokeResult(

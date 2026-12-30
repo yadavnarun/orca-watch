@@ -57,7 +57,7 @@ class Round90LinearTest {
               "health": "onTrack",
               "priority": 2,
               "priorityLabel": "High",
-              "lead": { "id": "u-1", "displayName": "Narun" },
+              "lead": { "id": "u-1", "displayName": "Alex" },
               "teams": [
                 { "id": "t-1", "name": "Engineering", "key": "ENG" },
                 { "id": "t-2", "name": "", "key": "DES" },
@@ -84,7 +84,7 @@ class Round90LinearTest {
         assertEquals("onTrack", summary.health)
         assertEquals(2, summary.priority)
         assertEquals("High", summary.priorityLabel)
-        assertEquals("Narun", summary.leadName)
+        assertEquals("Alex", summary.leadName)
         assertEquals(listOf("Engineering", "DES"), summary.teamNames)
         assertEquals(0.625, summary.progress!!, 0.0001)
         assertEquals(12, summary.issueCount)

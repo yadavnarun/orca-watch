@@ -236,9 +236,9 @@ class Round94ModelsTest {
                   "worktrees": [
                     {
                       "worktreeId": "wt-1",
-                      "repo": "dartfish",
+                      "repo": "demo-app",
                       "branch": "main",
-                      "displayName": "Dartfish Main",
+                      "displayName": "Demo App Main",
                       "agents": [
                         { "state": "working" },
                         { "state": "waiting" },
@@ -271,9 +271,9 @@ class Round94ModelsTest {
         assertEquals(3, rows.size)
 
         assertEquals("wt-1", rows[0].worktreeId)
-        assertEquals("dartfish", rows[0].repo)
+        assertEquals("demo-app", rows[0].repo)
         assertEquals("main", rows[0].branch)
-        assertEquals("Dartfish Main", rows[0].displayName)
+        assertEquals("Demo App Main", rows[0].displayName)
         assertEquals(4, rows[0].agentCount)
         assertEquals(2, rows[0].waitingCount)
 
@@ -633,7 +633,7 @@ class Round94ModelsTest {
             id = "sess-1",
             agent = "claude",
             title = "Debug build",
-            folder = "dartfish",
+            folder = "demo-app",
             branch = "main",
             model = null,
             messageCount = 2,
@@ -644,7 +644,7 @@ class Round94ModelsTest {
         assertNull(prepareVaultHandoffParams(missingPath.copy(filePath = "   ")))
         assertNull(prepareVaultHandoffParams(missingPath.copy(filePath = "/tmp/s.jsonl", agent = " ")))
 
-        val fullSession = missingPath.copy(filePath = " /tmp/session.jsonl ", cwd = "/Users/dev/dartfish")
+        val fullSession = missingPath.copy(filePath = " /tmp/session.jsonl ", cwd = "/Users/dev/demo-app")
         val preview = listOf(
             JSONObject("""{"role":"user","text":"Fix tests"}"""),
             JSONObject("""{"role":"assistant","text":"Checking now"}"""),
@@ -661,7 +661,7 @@ class Round94ModelsTest {
         assertEquals("/tmp/session.jsonl", params.getString("filePath"))
         assertEquals("sess-1", params.getString("sessionId"))
         assertEquals("Debug build", params.getString("title"))
-        assertEquals("/Users/dev/dartfish", params.getString("cwd"))
+        assertEquals("/Users/dev/demo-app", params.getString("cwd"))
 
         val messages = params.getJSONArray("previewMessages")
         assertEquals(3, messages.length())
@@ -694,13 +694,13 @@ class Round94ModelsTest {
             id = "sess-1",
             agent = "claude",
             title = "Length check",
-            folder = "dartfish",
+            folder = "demo-app",
             branch = "main",
             model = null,
             messageCount = 1,
             updatedAt = 0L,
             filePath = "/tmp/session.jsonl",
-            cwd = "/Users/dev/dartfish",
+            cwd = "/Users/dev/demo-app",
         )
 
         val maxPath = "/" + "a".repeat(4095)
@@ -725,7 +725,7 @@ class Round94ModelsTest {
         val overId = prepareVaultHandoffParams(base.copy(id = overSessionId))!!
         assertFalse(overId.has("sessionId"))
         assertEquals("/tmp/session.jsonl", overId.getString("filePath"))
-        assertEquals("/Users/dev/dartfish", overId.getString("cwd"))
+        assertEquals("/Users/dev/demo-app", overId.getString("cwd"))
     }
 
     @Test

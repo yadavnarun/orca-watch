@@ -455,7 +455,7 @@ class Round96ModelsTest {
                           "title": "Add watch view",
                           "state": "OPEN",
                           "isDraft": true,
-                          "repository": "acme/dartfish",
+                          "repository": "acme/demo-app",
                           "labels": [{ "name": "wear", "color": "00ff00" }]
                         },
                         "fieldValuesByFieldId": {
@@ -490,7 +490,7 @@ class Round96ModelsTest {
         assertTrue(nested.draft)
         assertEquals("In Review", nested.statusLabel)
         assertEquals("acme", nested.owner)
-        assertEquals("dartfish", nested.repo)
+        assertEquals("demo-app", nested.repo)
         assertEquals("ghe.example.com", nested.host)
         assertEquals(listOf("wear"), nested.labels)
         assertEquals(mapOf("status" to "In Review"), nested.fieldValues)
@@ -629,7 +629,7 @@ class Round96ModelsTest {
                       "state": "draft",
                       "author": "alice",
                       "labels": ["kotlin", { "name": "tests" }],
-                      "url": "https://github.com/acme/dartfish/pull/88"
+                      "url": "https://github.com/acme/demo-app/pull/88"
                     },
                     "body": "Summary text",
                     "assignees": ["bob", { "login": "carol" }],
@@ -652,7 +652,7 @@ class Round96ModelsTest {
         assertEquals(listOf("bob", "carol"), item.assignees)
         assertEquals(2, item.commentCount)
         assertTrue(item.comments.isEmpty())
-        assertEquals("https://github.com/acme/dartfish/pull/88", item.url)
+        assertEquals("https://github.com/acme/demo-app/pull/88", item.url)
     }
 
     @Test

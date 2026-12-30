@@ -47,14 +47,14 @@ class FinderTest {
 
     @Test
     fun looksNearTheOldAddressFirstAndOnlyInItsOwnNetwork() {
-        val places = Finder.places("192.168.68.54", 22, "192.168.68.51")
-        assertEquals(setOf("192.168.68.50", "192.168.68.52"), places.subList(1, 3).toSet())
+        val places = Finder.places("192.168.10.54", 22, "192.168.10.51")
+        assertEquals(setOf("192.168.10.50", "192.168.10.52"), places.subList(1, 3).toSet())
         assertEquals(1021, places.size)
-        assertTrue("192.168.71.254" in places)
-        for (never in listOf("192.168.68.54", "192.168.68.0", "192.168.71.255", "192.168.72.1")) assertFalse(never, never in places)
+        assertTrue("192.168.11.254" in places)
+        for (never in listOf("192.168.10.54", "192.168.8.0", "192.168.11.255", "192.168.12.1")) assertFalse(never, never in places)
         assertEquals(1022, Finder.places("10.9.9.9", 8, "10.0.0.5").size)
-        for ((own, prefix) in listOf("192.168.1.9" to 24, "10.0.0.4" to 8, "nowhere" to 24)) assertEquals(emptyList<String>(), Finder.places(own, prefix, "192.168.68.51"))
-        assertEquals(emptyList<String>(), Finder.places("192.168.68.54", 22, "my-mac.local"))
+        for ((own, prefix) in listOf("192.168.1.9" to 24, "10.0.0.4" to 8, "nowhere" to 24)) assertEquals(emptyList<String>(), Finder.places(own, prefix, "192.168.10.51"))
+        assertEquals(emptyList<String>(), Finder.places("192.168.10.54", 22, "my-mac.local"))
     }
 
     @Test

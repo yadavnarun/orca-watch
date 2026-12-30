@@ -10997,13 +10997,19 @@ class PageView(context: Context, private val hub: Hub, private val actions: Acti
             maxLines = if (screen <= 396) 1 else 2
             ellipsize = TextUtils.TruncateAt.END
             if (onStatus != null && hasStatus) {
-                minHeight = (TAP_HEIGHT * density).toInt()
-                gravity = Gravity.CENTER
                 asButtonRole()
                 setOnClickListener { settled(onStatus) }
             }
         }
         textStack.addView(status, LinearLayout.LayoutParams((screen * 0.72f).toInt(), WRAP_CONTENT))
+        if (onStatus != null && hasStatus) {
+            // Keep textStack compact below the mascot while giving status a generous tap area.
+            textStack.post {
+                if (textStack.isAttachedToWindow && textStack.width > 0 && textStack.height > 0) {
+                    textStack.touchDelegate = TouchDelegate(Rect(0, 0, textStack.width, textStack.height), status)
+                }
+            }
+        }
         val minTap = (TAP_HEIGHT * density).toInt()
         val rowHeight = maxOf(bigSize, minTap)
         val extraBottom = (rowHeight - bigSize) / 2
@@ -11325,17 +11331,17 @@ class PageView(context: Context, private val hub: Hub, private val actions: Acti
         val READY_WORDS = listOf("Yes, go ahead", "No, don't", "What's the status?", "Give me a short summary", "Continue", "Try again", "Wait until I'm at my desk")
         val PR_WORDS = listOf("Looks good to me", "Please fix the failing checks", "Can you add tests?", "Ship it once checks pass", "I'll review at my desk")
         val PR_REPLY_WORDS = listOf("Fixed, thanks!", "Good catch, updating now", "Done in latest commit", "Let's handle in a follow-up")
-        val PR_TITLE_WORDS = listOf("Fix checkout tax rounding", "WIP: draft changes", "Refactor checkout flow")
+        val PR_TITLE_WORDS = listOf("Fix failing test", "WIP: draft changes", "Clean up refactor")
         val ISSUE_WORDS = listOf("I'll take a look", "Fixed in the latest PR", "Can you share repro steps?", "Sounds good, moving forward")
         val NEW_ISSUE_WORDS = listOf("Investigate failing CI test", "Follow up on PR review", "Clean up unused code", "Add missing test coverage")
-        val GITHUB_SEARCH_WORDS = listOf("shipping", "checkout", "tax", "Apple", "bug")
+        val GITHUB_SEARCH_WORDS = listOf("bug", "regression", "perf", "docs", "API")
         val SEARCH_WORDS = listOf("Closed", "colour", "deploy", "PR", "bug")
-        val FILE_SEARCH_WORDS = listOf("tax", "Checkout", "README", "package.json")
-        val CODE_SEARCH_WORDS = listOf("calcTax", "Checkout", "TODO", "error")
-        val LINEAR_SEARCH_WORDS = listOf("mobile", "checkout", "tax", "bug")
-        val JIRA_SEARCH_WORDS = listOf("checkout", "latency", "webhook", "OPS-204")
-        val VAULT_SEARCH_WORDS = listOf("tax", "checkout", "PR", "deploy")
-        val GROUP_NAME_WORDS = listOf("Bug triage", "Release team", "Daily standup", "Launch squad")
+        val FILE_SEARCH_WORDS = listOf("README", "package.json", "config", "test")
+        val CODE_SEARCH_WORDS = listOf("TODO", "FIXME", "error", "retry")
+        val LINEAR_SEARCH_WORDS = listOf("mobile", "bug", "perf", "auth")
+        val JIRA_SEARCH_WORDS = listOf("latency", "timeout", "webhook", "regression")
+        val VAULT_SEARCH_WORDS = listOf("notes", "design", "PR", "deploy")
+        val GROUP_NAME_WORDS = listOf("Bug triage", "Release team", "Daily standup", "Watch crew")
         val THREAD_NAME_WORDS = listOf("Q4 go-live", "Hotfix plan", "Postmortem", "Rollout check")
         val LOOK_AROUND_FOCUS_WORDS = listOf("Failing CI and open PRs", "Urgent customer bugs", "Release blockers only", "Unread Slack mentions")
         val AUTOMATION_PROMPT_WORDS = listOf("Check CI and report failures", "Summarize open PRs", "Review stalled issues", "Daily status digest")

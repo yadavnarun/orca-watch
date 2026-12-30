@@ -6,14 +6,22 @@ Orca Watch is a standalone Wear OS 4+ (API 33+) Kotlin client targeting SDK 36 (
 wear/src/main/java/dev/orcawatch/
 ├── critter/       OpenGL ES 3.0 shell-fur mascot renderer, palettes & animation
 ├── orca/          E2EE v2 session, pairing parser, LAN finder, relay & RPC models
+│                  (including Round93Models.kt–Round101Models.kt)
 ├── OrcaLink.kt    Direct LAN vs. relay transport orchestration and failover
 ├── Hub.kt         Bounded concurrent background resumes & shared app state
+├── Deed.kt        Serialized notification-action replies queued until Orca connects
 ├── Background.kt  CheckJob periodic sync, WorkService alerts & notification ledger
 ├── Glance.kt      Wear OS Tile (15m freshness) & watch-face complication
+├── LaunchSource.kt Assistant, voice-command & app-icon launch routing
 ├── Voice.kt       Speech recognition, exclusive audio focus & TTS playback
+├── Photo.kt       Touch-zoomable image viewer for visual attachments
 ├── Screen.kt      UI primitives & theme tokens
+├── Pages.kt       Screen state models & view data structures
 ├── PageView.kt    Pure Android View screens, contrast & TalkBack touch delegates
 └── MainActivity.kt Navigation, lifecycle & assistant entry point
+
+wear/src/debug/java/dev/orcawatch/
+└── MoodActivity.kt Debug-only mascot preview & fake-host test harness (excluded from release)
 ```
 
 ---
@@ -58,8 +66,8 @@ sequenceDiagram
 - **Strict key pinning:** `acceptReady()` rejects any handshake where the host public key fails constant-time `MessageDigest.isEqual()` against the 32-byte pinned key, or where `context` (`direct` vs. `relay` and `relayHostId`), version, framing, payload kinds, or nonce differ.
 - **Transcript-bound HKDF-SHA256:** Derives 96 bytes (`toHost`, `fromHost`, `sessionId`) using `salt = SHA-256("orca-mobile-e2ee/v2/salt\0" || clientNonce || hostNonce)` and `info = "orca-mobile-e2ee/v2/session\0" || SHA-256(transcript)`.
 - **Ordered, directional nonces & AAD:** Each 12-byte IV packs `sessionId[0..1]`, version byte `2`, `(direction << 1) | kind`, and an 8-byte monotonic counter. The 42-byte AAD binds the full 32-byte `sessionId`, direction, kind, and counter. Wire format places the 16-byte GCM tag **before** the ciphertext (matching Orca's desktop implementation).
-- **Pre-seal counter-safe checks:** `OrcaClient` checks exact UTF-8 plaintext size (`MAX_PLAINTEXT_FRAME_BYTES = 786,304`), estimates the exact sealed base64 length via `E2eeSession.estimateSealedTextLength()` (`MAX_SEALED_FRAME_BYTES = 1,048,576`), and verifies outbound queue backpressure (`MAX_OUTBOUND_QUEUE_BYTES = 4 MB`) *before* calling `sealText()`, so the monotonic `sent` counter never advances on a frame that won't be sent.
-- **Inbound caps & explicit UTF-8:** Inbound frames are capped at `MAX_INBOUND_FRAME_BYTES = 12 MB`, and all plaintext encoding/decoding explicitly specifies `Charsets.UTF_8`.
+- **Pre-seal counter-safe checks:** `OrcaClient` checks exact UTF-8 plaintext size (`MAX_PLAINTEXT_FRAME_BYTES = 786,304`), estimates the exact sealed base64 length via `E2eeSession.estimateSealedTextLength()` (`MAX_SEALED_FRAME_BYTES = 1,048,576`), and verifies outbound queue backpressure (`MAX_OUTBOUND_QUEUE_BYTES = 4 MiB`, `4L * 1024 * 1024`) *before* calling `sealText()`, so the monotonic `sent` counter never advances on a frame that won't be sent.
+- **Inbound caps & explicit UTF-8:** Inbound frames are capped at `MAX_INBOUND_FRAME_BYTES = 12 MiB` (`12 * 1024 * 1024`). Wire/framing text paths in `E2eeSession` (and UTF-8 byte-length checks in `OrcaClient`, `PairingOffer`, and text-edit paths) explicitly use `Charsets.UTF_8`, while internal string conversions elsewhere rely on Kotlin's default UTF-8.
 - **Pairing link hardening (`orca/PairingOffer.kt`):** Enforces a 128 KB link limit, 512-char device token cap, `v == 2`, rejection of `scope == "runtime"`, strict canonical base64url decoding, exact 32-byte non-zero canonical base64 public key validation, allowed `ws`/`wss` schemes with no userinfo/fragment/zone ID, and rejection of unspecified hosts (`0.0.0.0`, `::`, `::ffff:0.0.0.0`).
 
 ---
@@ -134,6 +142,6 @@ All screens are hand-built Android Views with zero Compose dependencies, keeping
 
 ## 8. Testing Strategy
 
-- **764 pure-JVM unit tests** (`./gradlew :wear:testDebugUnitTest`): Cover `E2eeSession`, `PairingOffer`, `Finder`, `Relay`, `OrcaClient` timeouts/errors, `ChatState`, `Mutations`, `BotDirectory`, `Glance`, `Hub`, `Critter`/`Look`/`Turns`, `PhotoMath`, and regression suites (`Round102`–`Round115`). Run automatically on every push and pull request in `.github/workflows/ci.yml`.
-- **76 live interop tests** (`OrcaInteropTest.kt`): Run against `tools/fake-orca-host.ts` (powered by Bun and an Orca source checkout), validating **real** `DesktopMobileE2EEV2Session` encryption, Zod request/response schemas, `MOBILE_RPC_METHOD_ALLOWLIST` membership, and payload fingerprint checks end-to-end. Skipped cleanly via `assumeTrue` when `ORCA_FAKE_HOST_LINK` is unset in CI.
+- **764 pure-JVM unit tests** (`./gradlew :wear:testDebugUnitTest`): Cover `E2eeSession`, `PairingOffer`, `Finder`, `Relay`, `OrcaClient` timeouts/errors, `ChatState`, `Mutations`, `BotDirectory`, `Glance`, `Hub`, `Critter`/`Look`/`Turns`, `PhotoMath`, `Round64`–`Round101` model tests, `Round102HardeningTest`, `BotDirectoryRound104Test`, and `Round108`–`Round115` hardening suites. Workflow files (`.github/workflows/ci.yml` and `release.yml`) are prepared locally and pending push with GitHub `workflow` scope.
+- **76 live interop tests** (`OrcaInteropTest.kt`): Run against `tools/fake-orca-host.ts` (powered by Bun and an Orca source checkout), validating **real** `DesktopMobileE2EEV2Session` encryption, Zod request/response schemas, `MOBILE_RPC_METHOD_ALLOWLIST` membership, and payload fingerprint checks end-to-end. Skipped cleanly via `assumeTrue` when `ORCA_FAKE_HOST_LINK` is unset.
 - **Static checks:** `0` Kotlin compiler warnings and `0` Android lint errors / code warnings (`:wear:lintDebug`).

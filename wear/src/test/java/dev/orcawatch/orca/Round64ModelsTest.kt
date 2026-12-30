@@ -111,7 +111,7 @@ class Round64ModelsTest {
                 .put("conversationName", "Ship watch tests")
                 .put("updatedAt", 1_000L)
                 .put("stateStartedAt", 900L),
-            workspace = "dartfish",
+            workspace = "demo-app",
             host = local,
         )!!
         assertEquals("sess-42", chat.sessionId)
@@ -130,7 +130,7 @@ class Round64ModelsTest {
                 .put("taskTitle", "Fix build")
                 .put("updatedAt", 2_000L)
                 .put("stateStartedAt", 1_500L),
-            workspace = "dartfish",
+            workspace = "demo-app",
             host = local,
         )!!
         assertEquals("term_1", terminal.sessionId)
@@ -140,9 +140,9 @@ class Round64ModelsTest {
         assertTrue(terminal.needsYou)
         assertNull(terminal.doing)
 
-        assertNull(Coder.parse(JSONObject().put("address", "shell_1"), "dartfish", local))
-        assertNull(Coder.parse(JSONObject().put("address", "unknown:abc"), "dartfish", local))
-        assertNull(Coder.parse(JSONObject(), "dartfish", local))
+        assertNull(Coder.parse(JSONObject().put("address", "shell_1"), "demo-app", local))
+        assertNull(Coder.parse(JSONObject().put("address", "unknown:abc"), "demo-app", local))
+        assertNull(Coder.parse(JSONObject(), "demo-app", local))
     }
 
     @Test

@@ -30,7 +30,7 @@ class Round95ModelsTest {
                       "worktreeId": "wt-1",
                       "workspace": "feat/tests",
                       "repoId": "repo-1",
-                      "repo": "dartfish",
+                      "repo": "demo-app",
                       "branch": "feat/tests",
                       "lastAssistantMessage": "Checking assertions",
                       "toolName": "Bash",
@@ -70,7 +70,7 @@ class Round95ModelsTest {
         assertEquals("wt-1", first.worktreeId)
         assertEquals("feat/tests", first.worktreeName)
         assertEquals("repo-1", first.repoId)
-        assertEquals("dartfish", first.repoName)
+        assertEquals("demo-app", first.repoName)
         assertEquals("feat/tests", first.branch)
         assertEquals("Checking assertions", first.lastAssistantMessage)
         assertEquals("Bash", first.toolName)
@@ -352,9 +352,9 @@ class Round95ModelsTest {
         assertEquals("ghe.acme.com/acme/app", ghe.slugLabel)
 
         val paramShaped = GitHubOwnerRepo.parse(
-            JSONObject("""{"owner":"acme","ownerRepo":"dartfish"}"""),
+            JSONObject("""{"owner":"acme","ownerRepo":"demo-app"}"""),
         )!!
-        assertEquals("acme/dartfish", paramShaped.slugLabel)
+        assertEquals("acme/demo-app", paramShaped.slugLabel)
 
         val wrappedValue = GitHubOwnerRepo.parse(
             JSONObject("""{"value":{"owner":"org","repo":"lib"}}"""),

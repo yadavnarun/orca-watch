@@ -203,7 +203,7 @@ class Round93ModelsTest {
                       { "hiddenAt": 100 }
                     ],
                     "projects": [
-                      { "id": "p-1", "displayName": "Dartfish" },
+                      { "id": "p-1", "displayName": "DemoApp" },
                       { "id": "p-bad" }
                     ],
                     "setups": [
@@ -213,7 +213,7 @@ class Round93ModelsTest {
                         "hostId": "local",
                         "repoId": "r-visible",
                         "path": "/repo",
-                        "displayName": "Dartfish",
+                        "displayName": "DemoApp",
                         "setupMethod": "legacy-repo"
                       },
                       {
@@ -222,7 +222,7 @@ class Round93ModelsTest {
                         "hostId": "runtime:mac",
                         "repoId": "r-num",
                         "path": "/repo-2",
-                        "displayName": "Dartfish Remote",
+                        "displayName": "DemoApp Remote",
                         "setupState": "error",
                         "setupMethod": "cloned"
                       }
@@ -267,7 +267,7 @@ class Round93ModelsTest {
         assertNull(parsed.repos[9].hiddenAt)
 
         assertEquals(1, parsed.projects.size)
-        assertEquals("Dartfish", parsed.projects[0].displayName)
+        assertEquals("DemoApp", parsed.projects[0].displayName)
 
         assertEquals(2, parsed.setups.size)
         assertEquals("ready", parsed.setups[0].setupState)
