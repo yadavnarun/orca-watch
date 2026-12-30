@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Swiping sideways moves between bots, so the watch must not take it to close the app. -->
+    <style name="OrcaWatch" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowSwipeToDismiss" tools:ignore="WearBackNavigation">false</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>

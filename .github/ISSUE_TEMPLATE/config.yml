@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discussions
+    url: https://github.com/yadavnarun/orca-watch/discussions
+    about: Ask questions, share setups, or discuss ideas before opening an issue.
+  - name: Report a security vulnerability
+    url: https://github.com/yadavnarun/orca-watch/security/advisories/new
+    about: Privately report security issues instead of opening a public issue.

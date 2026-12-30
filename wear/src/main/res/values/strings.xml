@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Orca Watch</string>
+    <string name="waiting">Waiting on you</string>
+    <string name="tile_description">Waiting questions, working agents, and quick access to Orca Watch.</string>
+</resources>

@@ -1,0 +1,6 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <!-- The character's outline: round body, back fin, two flippers, and holes for the eyes. -->
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+        android:pathData="M11,5.1 C11.2,3.6 12,2.3 13.6,1.4 C13.3,2.9 13.5,4.1 14.1,5.3 C17.6,6.2 20,9.3 20,12.9 C20,13.7 19.9,14.4 19.7,15.1 L22.3,18.1 L18.3,17.9 C16.8,19.8 14.5,21 12,21 C9.5,21 7.2,19.8 5.7,17.9 L1.7,18.1 L4.3,15.1 C4.1,14.4 4,13.7 4,12.9 C4,9 7,5.6 11,5.1 Z M8.6,10.6 a1.5,1.9 0 1,0 0.01,0 Z M15.4,10.6 a1.5,1.9 0 1,0 0.01,0 Z" />
+</vector>

@@ -1,0 +1,77 @@
+name: Bug report
+description: Report a bug or unexpected behavior in Orca Watch
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue. Please strip any pairing links, tokens, hostnames, or real IP addresses before submitting.
+
+  - type: input
+    id: watch_model
+    attributes:
+      label: Watch model
+      description: Hardware model where the issue occurs
+      placeholder: "e.g., Galaxy Watch 6 Classic, Pixel Watch 2, Wear OS Emulator"
+    validations:
+      required: true
+
+  - type: input
+    id: wear_os_version
+    attributes:
+      label: Wear OS version
+      description: Wear OS / Android API version on the watch
+      placeholder: "e.g., Wear OS 5 (API 34)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: connection_mode
+    attributes:
+      label: Connection mode
+      description: How the watch was connected when the bug happened
+      options:
+        - Home Wi-Fi
+        - Relay (away)
+        - Emulator
+    validations:
+      required: true
+
+  - type: input
+    id: app_version
+    attributes:
+      label: App version
+      description: Orca Watch release tag or commit SHA
+      placeholder: "e.g., v1.0.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro_steps
+    attributes:
+      label: Reproduction steps
+      description: Steps to reproduce the behavior
+      placeholder: |
+        1. Open Orca Watch...
+        2. Tap...
+        3. Observe...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected vs actual behavior
+      description: What you expected to happen and what actually happened
+    validations:
+      required: true
+
+  - type: textarea
+    id: logcat
+    attributes:
+      label: Sanitized logcat (optional)
+      description: Output from `adb logcat -s OrcaWatch` with any sensitive values redacted
+      render: shell
+    validations:
+      required: false

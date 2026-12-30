@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <profileable android:shell="true" />
+        <!-- Shows the character in one mood: am start -n dev.orcawatch/.MoodActivity -e moods TALKING,HAPPY -e outfits BOW,TIE -->
+        <activity android:name=".MoodActivity" android:exported="true" android:launchMode="singleTop" android:taskAffinity=".mood" />
+    </application>
+</manifest>
